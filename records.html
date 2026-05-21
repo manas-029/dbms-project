@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Records | Digital Footprint Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Digital Footprint Management System home">
+      <img src="assets/image1.png" alt="Dayananda Sagar Institutions logo">
+      <span>
+        <strong>Footprint Guard</strong>
+        <small>DBMS Mini Project</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a class="active" href="records.html">Records</a>
+      <a href="requests.html">Requests</a>
+      <a href="database.html">Database</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">T</button>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">Live data view</p>
+      <h1>Personal data records</h1>
+      <p class="lead">Search and filter platform records by risk level, consent status, and data type.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow">Activity table</p>
+          <h2>Stored user data</h2>
+        </div>
+        <div class="tools">
+          <input id="searchInput" type="search" placeholder="Search platform or data type" aria-label="Search records">
+          <select id="riskFilter" aria-label="Filter by risk">
+            <option value="all">All risks</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Data Type</th>
+              <th>Consent</th>
+              <th>Retention</th>
+              <th>Risk</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recordTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Footprint Guard</strong>
+    <span>Records module connected to the DBMS design.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Footprint Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Digital Footprint Management System home">
+      <img src="assets/image1.png" alt="Dayananda Sagar Institutions logo">
+      <span>
+        <strong>Footprint Guard</strong>
+        <small>DBMS Mini Project</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="active" href="index.html">Dashboard</a>
+      <a href="records.html">Records</a>
+      <a href="requests.html">Requests</a>
+      <a href="database.html">Database</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">T</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Digital privacy control center</p>
+        <h1>Digital Footprint Management System</h1>
+        <p class="lead">
+          A centralized DBMS-based platform for tracking personal data exposure,
+          classifying risk, managing consent, and monitoring deletion requests
+          across apps and websites.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="records.html">Review data records</a>
+          <a class="secondary-action" href="database.html">View database design</a>
+        </div>
+      </div>
+
+      <aside class="risk-panel" aria-label="Privacy summary">
+        <div class="panel-head">
+          <span>Exposure score</span>
+          <strong>72</strong>
+        </div>
+        <div class="score-ring" aria-hidden="true">
+          <span>Medium</span>
+        </div>
+        <div class="metric-grid">
+          <div>
+            <strong>14</strong>
+            <span>Tracked platforms</span>
+          </div>
+          <div>
+            <strong>6</strong>
+            <span>Open deletion requests</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>Expired consents</span>
+          </div>
+          <div>
+            <strong>21</strong>
+            <span>Audit log entries</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="project-strip" aria-label="Project details">
+      <div>
+        <span>Course</span>
+        <strong>Database Management Systems (BIS405)</strong>
+      </div>
+      <div>
+        <span>Batch</span>
+        <strong>10</strong>
+      </div>
+      <div>
+        <span>Students</span>
+        <strong>Shreya.S | Spoorthi.S</strong>
+      </div>
+      <div>
+        <span>Guide</span>
+        <strong>Mrs. Sangeetha Uranakar</strong>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <div class="section-intro">
+        <p class="eyebrow">System objective</p>
+        <h2>Track, analyze, and control personal data from one place.</h2>
+      </div>
+      <div class="feature-list">
+        <article>
+          <span class="feature-icon">01</span>
+          <h3>Structured data collection</h3>
+          <p>Stores user activities, platform details, consent status, alerts, and records in relational tables.</p>
+        </article>
+        <article>
+          <span class="feature-icon warn">02</span>
+          <h3>Risk classification</h3>
+          <p>Classifies records as high, medium, or low risk so sensitive exposure can be handled first.</p>
+        </article>
+        <article>
+          <span class="feature-icon cool">03</span>
+          <h3>Consent management</h3>
+          <p>Tracks data usage permission, consent expiry, and retention windows for better privacy control.</p>
+        </article>
+        <article>
+          <span class="feature-icon rose">04</span>
+          <h3>Deletion workflow</h3>
+          <p>Creates legal deletion requests and records every status update in the audit log.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="analytics">
+      <div class="section-intro">
+        <p class="eyebrow">Analytics dashboard</p>
+        <h2>Quick privacy insights</h2>
+      </div>
+      <div class="chart-row">
+        <div class="bar-card">
+          <div class="bar-head">
+            <span>Risk distribution</span>
+            <strong>10 records</strong>
+          </div>
+          <div class="bars" aria-label="Risk distribution chart">
+            <span style="--bar: 72%; --color: #d94b4b">High</span>
+            <span style="--bar: 52%; --color: #d98f34">Medium</span>
+            <span style="--bar: 35%; --color: #2f9d7e">Low</span>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <h3>Expected outcomes</h3>
+          <ul>
+            <li>Centralized user data visibility across platforms.</li>
+            <li>Alerts for retention limits and privacy violations.</li>
+            <li>Audit logs for every system activity and change.</li>
+            <li>Better user awareness and control over digital presence.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Dayananda Sagar Academy of Technology & Management</strong>
+    <span>Department of Information Science and Engineering | 4th Semester | 2025-26</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

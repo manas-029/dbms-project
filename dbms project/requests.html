@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requests | Digital Footprint Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Digital Footprint Management System home">
+      <img src="assets/image1.png" alt="Dayananda Sagar Institutions logo">
+      <span>
+        <strong>Footprint Guard</strong>
+        <small>DBMS Mini Project</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="records.html">Records</a>
+      <a class="active" href="requests.html">Requests</a>
+      <a href="database.html">Database</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">T</button>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">Deletion request management</p>
+      <h1>Raise and monitor requests</h1>
+      <p class="lead">Submit a deletion request and track request status with priority and reason.</p>
+    </section>
+
+    <section class="request-layout">
+      <div>
+        <form class="request-form" id="requestForm">
+          <label>
+            Platform
+            <input name="platform" type="text" placeholder="Example: ShopEase" required>
+          </label>
+          <label>
+            Reason
+            <select name="reason" required>
+              <option value="Consent expired">Consent expired</option>
+              <option value="High risk exposure">High risk exposure</option>
+              <option value="Data no longer required">Data no longer required</option>
+            </select>
+          </label>
+          <label>
+            Priority
+            <select name="priority" required>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <button class="primary-action" type="submit">Create request</button>
+        </form>
+      </div>
+      <div class="timeline" id="requestTimeline" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Footprint Guard</strong>
+    <span>Deletion requests are stored in the Deletion_Request table.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

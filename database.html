@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database | Digital Footprint Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Digital Footprint Management System home">
+      <img src="assets/image1.png" alt="Dayananda Sagar Institutions logo">
+      <span>
+        <strong>Footprint Guard</strong>
+        <small>DBMS Mini Project</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="records.html">Records</a>
+      <a href="requests.html">Requests</a>
+      <a class="active" href="database.html">Database</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">T</button>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">DBMS design</p>
+      <h1>Database schema and ER model</h1>
+      <p class="lead">The project uses MySQL tables, keys, triggers, stored procedures, and views to manage digital footprint records.</p>
+    </section>
+
+    <section class="database">
+      <div class="database-copy">
+        <p class="eyebrow">Relational model</p>
+        <h2>Database concepts used</h2>
+        <ul class="concepts">
+          <li><strong>Tables:</strong> Users, Platforms, Activity, Consent, Deletion_Request, Alerts, Audit_Log.</li>
+          <li><strong>Primary keys:</strong> uniquely identify each user, platform, activity, consent, request, and alert.</li>
+          <li><strong>Foreign keys:</strong> connect users to platforms, activities, consents, deletion requests, alerts, and logs.</li>
+          <li><strong>Triggers:</strong> automatically create alerts when risk is high or consent is expired.</li>
+          <li><strong>Stored procedures:</strong> safely create deletion requests and update their status.</li>
+          <li><strong>Views:</strong> generate reports for high-risk exposure and expired consent.</li>
+        </ul>
+      </div>
+      <figure class="er-model">
+        <img src="assets/image2.jpeg" alt="ER model for the project database">
+        <figcaption>ER model extracted from the project presentation.</figcaption>
+      </figure>
+    </section>
+
+    <section class="schema-section">
+      <div class="section-intro">
+        <p class="eyebrow">Tables</p>
+        <h2>Schema overview</h2>
+      </div>
+      <div class="schema-grid">
+        <article>
+          <h3>Users</h3>
+          <p>Stores user profile details and login identity.</p>
+          <code>user_id PK, full_name, email, mobile</code>
+        </article>
+        <article>
+          <h3>Platforms</h3>
+          <p>Stores website or app information where user data is present.</p>
+          <code>platform_id PK, platform_name, category</code>
+        </article>
+        <article>
+          <h3>Activity</h3>
+          <p>Tracks data type, activity date, risk level, and retention period.</p>
+          <code>activity_id PK, user_id FK, platform_id FK</code>
+        </article>
+        <article>
+          <h3>Consent</h3>
+          <p>Tracks user permission, consent date, expiry date, and status.</p>
+          <code>consent_id PK, user_id FK, platform_id FK</code>
+        </article>
+        <article>
+          <h3>Deletion_Request</h3>
+          <p>Stores reason, priority, request date, and current deletion status.</p>
+          <code>request_id PK, user_id FK, platform_id FK</code>
+        </article>
+        <article>
+          <h3>Audit_Log</h3>
+          <p>Maintains a history of database changes and system actions.</p>
+          <code>log_id PK, user_id FK, action, created_at</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="sql-section">
+      <div class="section-intro">
+        <p class="eyebrow">SQL implementation</p>
+        <h2>Sample database file</h2>
+        <p class="lead">A complete SQL starter file is included as <strong>database.sql</strong>.</p>
+      </div>
+      <pre><code>CREATE DATABASE digital_footprint_db;
+USE digital_footprint_db;
+
+CREATE TABLE users (
+  user_id INT PRIMARY KEY AUTO_INCREMENT,
+  full_name VARCHAR(80) NOT NULL,
+  email VARCHAR(120) UNIQUE NOT NULL,
+  mobile VARCHAR(15),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE platforms (
+  platform_id INT PRIMARY KEY AUTO_INCREMENT,
+  platform_name VARCHAR(80) NOT NULL,
+  category VARCHAR(50),
+  privacy_url VARCHAR(255)
+);
+
+CREATE TABLE activity (
+  activity_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  platform_id INT NOT NULL,
+  data_type VARCHAR(80) NOT NULL,
+  risk_level ENUM('High', 'Medium', 'Low') NOT NULL,
+  retention_months INT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(user_id),
+  FOREIGN KEY (platform_id) REFERENCES platforms(platform_id)
+);</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Footprint Guard</strong>
+    <span>Database design for the DBMS mini project.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
